@@ -1,0 +1,31 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-service
+
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/order_db
+    username: root
+    password:
+    pool:
+      initial-size: 10
+      max-size: 20
+      max-idle-time: 30m
+      validation-query: SELECT 1
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+# Configuración del cliente para comunicarse con Restaurant-Service
+restaurant-service:
+  url: http://localhost:8081
+
+logging:
+  level:
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.mysql: DEBUG
+    com.fooddelivery.order: DEBUG
